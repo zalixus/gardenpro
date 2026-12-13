@@ -911,9 +911,7 @@ function handleFormSubmit(e) {
   const msg = `🌿 *New GardenPro Enquiry* (from Landscaping page)\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Email:* ${email||'Not provided'}\n*Service:* ${service}\n*Property:* ${property}\n*Budget:* ${budget}\n*Description:* ${desc||'None'}\n\n_Sent from gardenpro.in/landscape_`;
   // Google Ads conversion. Reuses the Garden Design & Setup lead-form label so
   // Ad Group 3 (Garden Design & Landscaping) keeps counting leads when its
-  // final URL moves here. Swap in a dedicated label if you create a separate
-  // "Landscaping lead form" conversion action in Google Ads.
-  if (window.gpAdsConvert) window.gpAdsConvert('eoSICO6FrtYcELGR35JE');
+  if (window.gpAdsConvert) window.gpAdsConvert('3dglCNjhyssdELGR35JE');
   document.getElementById('submitText').textContent = 'Sending...';
   setTimeout(() => {
     document.getElementById('formSuccess').style.display = 'block';
