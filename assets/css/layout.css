@@ -1,0 +1,196 @@
+/* ==========================================================================
+   GardenPro — shared page container
+   Loaded on every page after its inline styles.
+
+   One standard content width for the whole site. Every top-level block
+   (header, hero, each section, footer) keeps its full-width background but
+   pads its content into the same centred column:
+
+     - up to --container wide (1280px), centred on large screens;
+     - never closer than --gutter (5vw) to the screen edge on smaller ones.
+
+   Because it works through padding, the sections' own markup is unchanged
+   and their backgrounds still run edge to edge. Change --container here to
+   re-width the whole site at once.
+   ========================================================================== */
+
+:root {
+  --container: 1280px;
+  --gutter: 5vw;
+  --edge: max(var(--gutter), calc((100% - var(--container)) / 2));
+}
+
+body > nav,
+body > header,
+body > section,
+body > footer,
+body > .about-strip {
+  padding-left: var(--edge) !important;
+  padding-right: var(--edge) !important;
+}
+
+/* FAQ lists: one width on every page, starting on the same left edge as the
+   heading above them (four pages centred a 760px column under a
+   left-aligned heading; Maintenance already aligned it left). */
+.faq-list {
+  max-width: 820px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Our Work (Garden setup, Landscaping, Terrarium): three cards per row,
+   then one per row below 960px. No two-column step: with three cards it
+   would leave one card alone on the second row. */
+.portfolio-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 1.75rem !important;
+}
+.portfolio-grid .card-image-wrap { height: 320px; }
+@media (max-width: 1100px) {
+  .portfolio-grid { gap: 1.25rem !important; }
+  .portfolio-grid .card-image-wrap { height: 280px; }
+}
+@media (max-width: 960px) {
+  .portfolio-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
+  .portfolio-grid .card-image-wrap { height: 340px; }
+}
+@media (max-width: 640px) {
+  .portfolio-grid .card-image-wrap { height: 260px; }
+}
+
+/* Floating WhatsApp button: a labelled pill on desktop, the round icon-only
+   button on phones, in WhatsApp's own green (#25D366) as requested.
+   Note: white text on this green is ~2:1, below the 4.5:1 AA minimum. */
+.wa-float {
+  width: auto !important; height: 52px !important;
+  padding: 0 1.4rem 0 1.15rem !important;
+  gap: 0.6rem;
+  border-radius: 999px !important;
+  background: #25d366 !important;
+  color: #fff !important;
+  font-family: var(--font-body); font-size: 1rem; font-weight: 500;
+  letter-spacing: 0.01em; white-space: nowrap; text-decoration: none;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35) !important;
+  transition: background 0.2s, transform 0.2s !important;
+}
+.wa-float:hover { background: #1ebe5d !important; transform: translateY(-2px) !important; }
+.wa-float:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wa-float svg { width: 24px !important; height: 24px !important; flex: none; }
+
+@media (max-width: 768px) {
+  .wa-float {
+    width: 52px !important; height: 52px !important; padding: 0 !important;
+    gap: 0; justify-content: center;
+  }
+  .wa-float__label { display: none; }
+  .wa-float svg { width: 26px !important; height: 26px !important; }
+}
+
+/* Left alignment, site-wide. Every section intro, text block and card starts
+   on the container's left edge, on every page and at every screen size.
+   Text inside buttons stays centred, as usual for buttons. */
+.section-label,
+.section-heading,
+.section-sub,
+#about,
+#contact,
+.about-strip, .about-strip *,
+.process-step,
+.timeline-item,
+.form-note,
+.form-success,
+.pricing-note,
+footer, footer p, .footer-bottom {
+  text-align: left !important;
+}
+.section-sub { margin-left: 0 !important; margin-right: 0 !important; }
+.process-step .step-num { margin-left: 0 !important; margin-right: 0 !important; }
+.step-tags,
+.process-timeline,
+footer nav,
+.footer-links { justify-content: flex-start !important; }
+
+/* Our Work photos fill their card edge to edge (cropping the edges if
+   needed) instead of shrinking inside a green frame. */
+.portfolio-grid .card-image-wrap img { object-fit: cover; }
+
+/* A soft dark shade along the bottom of each project photo, so the
+   Before / After buttons read clearly on light photos. */
+.card-image-wrap::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38%;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 100%);
+  pointer-events: none; z-index: 1;
+}
+.card-image-wrap .img-tabs, .card-image-wrap .type-badge { z-index: 2; }
+/* Terrarium cards have no buttons, so no shade there */
+.card-image-wrap:not(:has(.img-tabs))::after { display: none; }
+/* Button strip: darker, and brighter inactive labels, so "Before"/"After"
+   stay readable (4.5:1+) on any photo. */
+.card-image-wrap .img-tabs { background: rgba(8, 38, 25, .78); }
+.card-image-wrap .img-tab:not(.active):not(:disabled) { color: rgba(255, 255, 255, .88); }
+/* Selected button: terracotta deepened slightly (white text 4.7:1; the
+   original #c4724a was 3.6:1). */
+.card-image-wrap .img-tab.active { background: #a85c38; color: #fff; }
+
+/* ==========================================================================
+   Phones and small tablets: shared refinements (4 Dec 2026 review).
+   Desktop is unchanged; everything below applies only on small screens.
+   ========================================================================== */
+
+/* Form notes sit on white forms: keep them readable (the home page's was
+   pale text on white). */
+form .form-note { color: var(--text-mid) !important; opacity: 1 !important; }
+
+@media (max-width: 768px) {
+  /* Keep the last footer line clear of the round WhatsApp button */
+  body > footer { padding-bottom: 92px !important; }
+  /* Hamburger: same look, a 44px tap area */
+  .nav-hamburger { box-sizing: content-box !important; padding: 12px 8px !important; margin: -12px -8px !important; }
+}
+
+@media (max-width: 600px) {
+  /* Sections: a little less empty space between them */
+  body > section:not(.hero) { padding-top: 60px !important; padding-bottom: 60px !important; }
+
+  /* Hero buttons: full width, one under the other, text centred */
+  .hero-actions { flex-direction: column !important; align-items: stretch !important; gap: .75rem !important; }
+  .hero-actions > a, .hero-actions > button { width: 100%; text-align: center !important; justify-content: center; }
+  .hero-trust { gap: .5rem 1rem !important; }
+
+  /* Process steps: icon moves up beside the step number, less padding */
+  .process-step { padding: 1.5rem 1.25rem !important; }
+  .process-step .step-icon { float: right; font-size: 1.75rem !important; line-height: 1; margin: 0 !important; }
+
+  /* Process figures (quote time, build time...): a neat 2-column grid
+     instead of a row whose dot separators ended up at line ends */
+  .process-timeline { display: grid !important; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem !important; padding: 1.5rem 1.25rem !important; }
+  .process-timeline .timeline-sep { display: none !important; }
+
+  /* Cards with an icon on top (Our services, Why GardenPro, Why it
+     matters, What we create): tighter padding and a smaller icon */
+  .service-card, .why-card { padding: 1.5rem 1.25rem !important; }
+  .service-card .service-icon, .why-card .why-icon { font-size: 1.75rem !important; margin-bottom: .6rem !important; }
+  .why-card .why-num { font-size: 2rem !important; line-height: 1 !important; margin-bottom: .5rem !important; }
+  .services-grid { grid-template-columns: minmax(0, 1fr) !important; }  /* Terrarium's cards were 320px min, wider than a 320px phone */
+  .why-grid { gap: 1rem !important; }
+
+  /* Our Work: swipe sideways through the projects instead of scrolling
+     past six full-height cards; the next card peeks in from the right */
+  .portfolio-grid {
+    display: flex !important; gap: 1rem !important;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-right: calc(-1 * var(--edge)); padding-right: var(--edge); padding-bottom: .5rem;
+    scrollbar-width: none;
+  }
+  .portfolio-grid::-webkit-scrollbar { display: none; }
+  .portfolio-grid > * { flex: 0 0 86%; scroll-snap-align: start; }
+  .portfolio-grid .card-image-wrap { height: 240px; }
+  #portfolio::after { content: "Swipe for more projects \2192"; display: block; margin-top: .9rem;
+    font-size: .8rem; font-weight: 500; letter-spacing: .02em; color: var(--text-mid); }
+
+  /* Small controls: bigger tap areas, nothing under 11.5px */
+  .img-tab { padding-top: .5rem !important; padding-bottom: .5rem !important; }
+  .type-badge, .img-tab, .sidebar-label, .aside-label, .popular-badge { font-size: .72rem !important; }
+  .service-btn { padding: .5rem 0; }
+  .sidebar-link { display: inline-block; padding: .25rem 0; }
+}

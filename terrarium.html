@@ -10,7 +10,6 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-DP80MZDK1B');
   </script>
   <script defer src="analytics.js"></script>
@@ -135,6 +134,7 @@
     }
     .hero h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.5rem); color: var(--green-pale); line-height: 1.15; margin-bottom: 1.5rem; }
     .hero h1 em { font-style: italic; color: var(--gold); }
+    @media (max-width: 600px) { .hero h1 { font-size: 2rem; } }
     .hero p { color: rgba(var(--pale-rgb),0.75); font-size: 1.05rem; line-height: 1.7; max-width: 600px; margin-bottom: 2rem; }
     .hero-actions { display: flex; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
     .btn-primary, .btn-ghost {
@@ -223,28 +223,35 @@
       font-family: var(--font-display);
     }
 
-    /* PORTFOLIO */
-    #portfolio { background: var(--white); }
-    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
-    .portfolio-card {
-      background: var(--cream); border-radius: 4px; overflow: hidden;
-      border: 1px solid rgba(var(--secondary-rgb),0.15); transition: all 0.3s ease;
+    /* PORTFOLIO — same card design as Garden setup (projects.html) */
+    #portfolio { background: var(--cream); }
+    .portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 1rem; }
+    .project-card {
+      background: var(--white); border-radius: 6px; overflow: hidden;
+      border: 1px solid var(--sand);
+      transition: box-shadow 0.2s, transform 0.2s;
     }
-    .portfolio-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(var(--primary-rgb),0.12); }
-    .portfolio-img {
-      width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #12281b;
-      display: block;
+    .project-card:hover { box-shadow: 0 8px 32px rgba(var(--primary-rgb),0.12); transform: translateY(-2px); }
+    .card-image-wrap { position: relative; height: 340px; overflow: hidden; background: var(--green-deep); }
+    .card-image-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .card-image-wrap picture { display: block; width: 100%; height: 100%; }
+    .type-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(var(--primary-rgb),0.85); color: var(--gold);
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 2px; backdrop-filter: blur(4px);
     }
-    .portfolio-info { padding: 1.5rem; }
-    .portfolio-label {
-      font-size: 0.7rem; color: var(--terracotta); letter-spacing: 0.12em;
-      text-transform: uppercase; font-weight: 600; margin-bottom: 0.5rem;
+    .card-body { padding: 1.5rem; }
+    .card-title { font-family: var(--font-display); font-size: 1.2rem; color: var(--text-dark); margin-bottom: 0.6rem; }
+    .card-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 1rem; }
+    .card-cta {
+      display: inline-block; background: var(--green-deep); color: var(--green-pale);
+      font-size: 0.8rem; font-weight: 500; padding: 0.5rem 1.25rem;
+      border-radius: 2px; text-decoration: none; letter-spacing: 0.05em;
+      transition: background 0.2s;
     }
-    .portfolio-title {
-      font-family: var(--font-display); font-size: 1.3rem; color: var(--green-deep);
-      margin-bottom: 0.5rem;
-    }
-    .portfolio-desc { color: var(--text-mid); font-size: 0.88rem; line-height: 1.6; }
+    .card-cta:hover { background: var(--green-mid); }
+    @media (max-width: 768px) { .card-image-wrap { height: 240px; } }
 
     /* CONTACT */
     #contact { background: var(--sand); }
@@ -323,6 +330,19 @@
     .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: rgba(var(--primary-rgb),0.98); padding: 1rem 5vw 1.5rem; gap: 1rem; border-bottom: 1px solid rgba(var(--light-rgb),0.2); z-index: 99; }
     .nav-links.open { display: flex; }
   }
+    /* FOOTER: same keyword-rich footer as the other service pages */
+    footer { background: var(--green-deep); padding: 2rem 5vw; display: flex; flex-direction: column; align-items: stretch; gap: 1rem; text-align: left; border-top: 1px solid rgba(var(--light-rgb),0.15); }
+    footer p { font-size: 0.8rem; color: rgba(var(--pale-rgb),0.5); }
+    footer a { color: rgba(var(--pale-rgb),0.5); text-decoration: none; }
+    footer a:hover { color: var(--green-pale); }
+    .footer-seo { display: grid; grid-template-columns: 1.4fr 1.1fr 1fr; gap: 1.4rem 2.5rem; width: 100%; padding-bottom: 1.6rem; margin-bottom: 1.3rem; border-bottom: 1px solid rgba(var(--light-rgb),0.14); }
+    .fcol-h { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-light); font-weight: 600; margin-bottom: 0.9rem; }
+    .fcol a { display: block; font-size: 0.82rem; color: rgba(var(--pale-rgb),0.62); text-decoration: none; padding: 5px 0; line-height: 1.3; }
+    .fcol a:hover { color: var(--green-pale); }
+    .footer-bottom { width: 100%; }
+    .footer-logo { height: 30px; width: auto; display: block; margin-bottom: 1.4rem; }
+    @media (max-width: 760px) { .footer-seo { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 460px) { .footer-seo { grid-template-columns: 1fr; } }
   footer nav { position: static; top: auto; left: auto; right: auto; background: none; height: auto; padding: 0; border: none; z-index: auto; backdrop-filter: none; }
   </style>
   <style>
@@ -342,23 +362,96 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a custom terrarium cost in Bengaluru?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size, the container and the plants or aquascape design you choose. Tell us your space and budget and we'll recommend options and share a quote."}}, {"@type": "Question", "name": "Do you make terrariums for gifting or for offices?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Custom terrariums make great corporate and personal gifts, and we build low-maintenance terrariums and green corners for offices across Bengaluru."}}, {"@type": "Question", "name": "What is aquascaping?", "acceptedAnswer": {"@type": "Answer", "text": "Aquascaping is the art of designing a planted aquarium, arranging aquatic plants, stone and driftwood into a living underwater landscape."}}, {"@type": "Question", "name": "Do you set up aquariums and aquascapes in Bengaluru?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, we design and install custom aquariums, planted tanks and aquascapes for homes and offices across Bengaluru, with care guidance included."}}]}
   </script>
+  <link rel="stylesheet" href="assets/css/hero-reel.css" />
+<style>
+  /* Hero: text left, photo collage right (same design as Garden setup) */
+  .hero-content { max-width: none !important; margin: 0; width: 100%; display: grid; grid-template-columns: 1.05fr 0.92fr; gap: 3rem; align-items: center; }
+  .hero-text { min-width: 0; }
+  /* Section-1 photo slider beside the text (shared styles in
+     assets/css/hero-reel.css; images in assets/img/hero) */
+  .hero .hero-reel { --reel-h: clamp(380px, 54vh, 500px); }
+  @media (min-width: 861px) and (max-width: 1180px) {
+    /* narrower column: slider height follows the photo */
+    .hero .hero-reel { --w: 20vw; --reel-h: calc(20vw * 4 / 3 + var(--strip) + 24px); }
+  }
+  @media (max-width: 860px) {
+    .hero-content { grid-template-columns: 1fr !important; gap: 2.25rem; }
+    .hero .hero-reel { --w: min(50vw, 300px); --step: .5;
+      --reel-h: calc(min(50vw, 300px) * 4 / 3 + var(--strip) + 24px); }
+  }
+  </style>
+  <link rel="stylesheet" href="assets/css/header.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
 </head>
 <body>
 
 <!-- NAV -->
 <nav role="navigation" aria-label="Main navigation">
-  <a href="/" class="nav-logo"><img class="nav-logo-img" src="GardenPro_Rebranded_Logo.png" alt="GardenPro" /></a>
+  <a href="index.html" class="nav-logo"><img class="nav-logo-img" src="GardenPro_Rebranded_Logo.png" alt="GardenPro" /></a>
   <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false" onclick="toggleNav()">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="navLinks" role="list">
-    <li><a href="/projects.html">Garden Design &amp; Setup</a></li>
-    <li><a href="/maintenance.html">Garden Maintenance</a></li>
-    <li><a href="/terrarium.html" class="active">Terrarium &amp; Aquascaping</a></li>
-    <li><a href="/#why">Why Us</a></li>
+    <li class="has-drop">
+      <a href="index.html">Home</a>
+      <button type="button" class="drop-toggle" aria-expanded="false" aria-controls="drop-index" aria-label="Home sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="nav-drop" id="drop-index" role="list">
+        <li><a href="index.html#services">Our services</a></li>
+        <li><a href="index.html#why">Why GardenPro</a></li>
+        <li><a href="index.html#about">About us</a></li>
+        <li><a href="index.html#faq">FAQs</a></li>
+        <li class="drop-contact"><a href="index.html#contact">Get in touch</a></li>
+      </ul>
+    </li>
+    <li class="has-drop">
+      <a href="projects.html">Garden setup</a>
+      <button type="button" class="drop-toggle" aria-expanded="false" aria-controls="drop-projects" aria-label="Garden setup sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="nav-drop" id="drop-projects" role="list">
+        <li><a href="projects.html#process">How it works</a></li>
+        <li><a href="projects.html#garden-types">What we set up</a></li>
+        <li><a href="projects.html#portfolio">Our work</a></li>
+        <li><a href="projects.html#faq">FAQs</a></li>
+        <li class="drop-contact"><a href="projects.html#contact">Get in touch</a></li>
+      </ul>
+    </li>
+    <li class="has-drop">
+      <a href="landscape.html">Landscaping</a>
+      <button type="button" class="drop-toggle" aria-expanded="false" aria-controls="drop-landscape" aria-label="Landscaping sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="nav-drop" id="drop-landscape" role="list">
+        <li><a href="landscape.html#process">How it works</a></li>
+        <li><a href="landscape.html#garden-types">What we set up</a></li>
+        <li><a href="landscape.html#portfolio">Our work</a></li>
+        <li><a href="landscape.html#faq">FAQs</a></li>
+        <li class="drop-contact"><a href="landscape.html#contact">Get in touch</a></li>
+      </ul>
+    </li>
+    <li class="has-drop">
+      <a href="maintenance.html">Garden maintenance</a>
+      <button type="button" class="drop-toggle" aria-expanded="false" aria-controls="drop-maintenance" aria-label="Garden maintenance sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="nav-drop" id="drop-maintenance" role="list">
+        <li><a href="maintenance.html#pricing">Plans &amp; pricing</a></li>
+        <li><a href="maintenance.html#why">Why it matters</a></li>
+        <li><a href="maintenance.html#steps">What we do</a></li>
+        <li><a href="maintenance.html#types">What we maintain</a></li>
+        <li><a href="maintenance.html#report">Transparency first</a></li>
+        <li><a href="maintenance.html#faq">FAQs</a></li>
+        <li class="drop-contact"><a href="maintenance.html#contact">Get started</a></li>
+      </ul>
+    </li>
+    <li class="has-drop">
+      <a href="terrarium.html" class="active" aria-current="page">Terrarium</a>
+      <button type="button" class="drop-toggle" aria-expanded="false" aria-controls="drop-terrarium" aria-label="Terrarium sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="nav-drop" id="drop-terrarium" role="list">
+        <li><a href="terrarium.html#process">How it works</a></li>
+        <li><a href="terrarium.html#services">What we create</a></li>
+        <li><a href="terrarium.html#portfolio">Our work</a></li>
+        <li><a href="terrarium.html#faq">FAQs</a></li>
+        <li class="drop-contact"><a href="terrarium.html#contact">Get in touch</a></li>
+      </ul>
+    </li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="tel:+917625040860" class="nav-phone">📞 +91 76250 40860</a></li>
-    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+    <li><a href="#contact" class="nav-cta">Get in touch</a></li>
   </ul>
 </nav>
 
@@ -366,6 +459,7 @@
 <section class="hero" aria-labelledby="hero-heading">
   <div class="hero-bg"></div>
   <div class="hero-content">
+    <div class="hero-text">
     <div class="hero-badge">Living Art · Custom Design · Bengaluru</div>
     <h1 id="hero-heading">We craft <em>living worlds</em><br>in glass and water</h1>
     <p>Custom terrariums, aquariums and aquascaping in Bengaluru. From self-sustaining terrariums to stunning planted aquascapes, we design living ecosystems, hand-crafted for your home, office or as a gift.</p>
@@ -378,6 +472,41 @@
       <span class="geo-tag">🐠 Aquariums</span>
       <span class="geo-tag">🌊 Aquascaping</span>
       <span class="geo-tag">🏡 Homes & Offices</span>
+    </div>
+    </div><!-- /hero-text -->
+    <!-- Slider photos: terrariums supplied by GardenPro, 4 Dec 2026 (sources in .claude/dev/hero-src/terrarium) -->
+    <!-- Photo slider: assets/css/hero-reel.css + assets/js/hero-reel.js -->
+    <div class="hero-reel" aria-roledescription="carousel" aria-label="Terrarium photos">
+      <ul class="hero-reel__track" role="list">
+        <li class="hero-reel__slide" aria-roledescription="slide" aria-label="1 of 7: Driftwood terrarium">
+          <picture><source srcset="assets/img/hero/tall-glass-terrarium-driftwood.webp" type="image/webp" /><img src="assets/img/hero/tall-glass-terrarium-driftwood.jpg" alt="Tall glass terrarium with driftwood, fittonia, moss and pebbles" width="680" height="907" loading="eager" decoding="async" fetchpriority="high" /></picture>
+          <span class="hero-reel__cap">Driftwood terrarium</span>
+        </li>
+        <li class="hero-reel__slide" aria-roledescription="slide" aria-label="2 of 7: Fittonia jar terrarium">
+          <picture><source srcset="assets/img/hero/pink-fittonia-jar-terrarium.webp" type="image/webp" /><img src="assets/img/hero/pink-fittonia-jar-terrarium.jpg" alt="Pink fittonia terrariums in glass jars with moss" width="680" height="907" decoding="async" /></picture>
+          <span class="hero-reel__cap">Fittonia jar terrarium</span>
+        </li>
+        <li class="hero-reel__slide" aria-roledescription="slide" aria-label="3 of 7: Closed jar terrarium">
+          <picture><source data-srcset="assets/img/hero/closed-jar-terrarium-fern-moss.webp" type="image/webp" /><img data-src="assets/img/hero/closed-jar-terrarium-fern-moss.jpg" alt="Closed glass jar terrarium with fern, moss and pebbles" width="680" height="907" decoding="async" /></picture>
+          <span class="hero-reel__cap">Closed jar terrarium</span>
+        </li>
+        <li class="hero-reel__slide" aria-roledescription="slide" aria-label="4 of 7: Terrarium collection">
+          <picture><source data-srcset="assets/img/hero/handmade-glass-jar-terrariums.webp" type="image/webp" /><img data-src="assets/img/hero/handmade-glass-jar-terrariums.jpg" alt="Handmade glass jar terrariums with moss and fittonia" width="680" height="907" decoding="async" /></picture>
+          <span class="hero-reel__cap">Terrarium collection</span>
+        </li>
+        <li class="hero-reel__slide" aria-roledescription="slide" aria-label="5 of 7: Moss tank terrarium">
+          <picture><source data-srcset="assets/img/hero/moss-terrarium-tank-driftwood.webp" type="image/webp" /><img data-src="assets/img/hero/moss-terrarium-tank-driftwood.jpg" alt="Moss terrarium in a glass tank with driftwood" width="478" height="637" decoding="async" /></picture>
+          <span class="hero-reel__cap">Moss tank terrarium</span>
+        </li>
+        <li class="hero-reel__slide" aria-roledescription="slide" aria-label="6 of 7: Square glass terrarium">
+          <picture><source data-srcset="assets/img/hero/square-glass-terrarium-pebbles.webp" type="image/webp" /><img data-src="assets/img/hero/square-glass-terrarium-pebbles.jpg" alt="Square glass terrarium with driftwood, pebbles and layered soil" width="680" height="907" decoding="async" /></picture>
+          <span class="hero-reel__cap">Square glass terrarium</span>
+        </li>
+        <li class="hero-reel__slide" aria-roledescription="slide" aria-label="7 of 7: Moss &amp; fittonia terrariums">
+          <picture><source srcset="assets/img/hero/moss-fittonia-jar-terrariums.webp" type="image/webp" /><img src="assets/img/hero/moss-fittonia-jar-terrariums.jpg" alt="Moss and pink fittonia terrariums in glass jars" width="680" height="907" decoding="async" /></picture>
+          <span class="hero-reel__cap">Moss &amp; fittonia terrariums</span>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
@@ -467,8 +596,8 @@
 <!-- PORTFOLIO -->
 <section id="portfolio" aria-labelledby="portfolio-heading">
   <div class="section-label">Our Work</div>
-  <h2 class="section-heading" id="portfolio-heading">6 Creations Across Bengaluru</h2>
-  <p class="section-sub">Every project below is real work done by our team, terrariums, aquariums, and aquascapes crafted for homes and offices.</p>
+  <h2 class="section-heading" id="portfolio-heading">Creations Across Bengaluru</h2>
+  <p class="section-sub">Every piece below is real work done by our team: terrariums, aquascapes and aquariums crafted for homes and offices.</p>
   <div class="portfolio-grid" id="portfolioGrid">
     <!-- Cards injected by JS -->
   </div>
@@ -548,16 +677,46 @@
   </div>
 </section>
 
-<footer role="contentinfo" style="background:#0f2417;color:var(--green-pale);text-align:center;padding:2.5rem 1.5rem;font-size:0.85rem;">
-  <img src="GardenPro_Rebranded_Logo_White.svg" alt="GardenPro Solutions" style="height:30px;width:auto;display:inline-block;margin-bottom:1.1rem;" />
-  <p style="margin-bottom:1rem;">© 2026 GardenPro Solutions · <a href="/" style="color:#9ecfae;">gardenpro.in</a> · <a href="tel:+917625040860" style="color:#9ecfae;">+91 76250 40860</a> · <a href="mailto:gardenproblr@gmail.com" style="color:#9ecfae;">gardenproblr@gmail.com</a></p>
-  <nav style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;">
-    <a href="/" style="color:var(--green-pale);text-decoration:none;">Home</a>
-    <a href="/projects.html" style="color:var(--green-pale);text-decoration:none;">Garden Design &amp; Setup</a>
-    <a href="/maintenance.html" style="color:var(--green-pale);text-decoration:none;">Garden Maintenance</a>
-    <a href="/terrarium.html" style="color:var(--green-pale);text-decoration:none;">Terrarium &amp; Aquascaping</a>
-    <a href="#contact" style="color:var(--green-pale);text-decoration:none;">Contact</a>
-  </nav>
+<footer>
+  <div class="footer-brand"><img class="footer-logo" src="GardenPro_Rebranded_Logo_White.svg" alt="GardenPro Solutions" /></div>
+  <div class="footer-seo">
+    <div class="fcol">
+      <div class="fcol-h">Terrariums &amp; Aquascaping by Area</div>
+      <a href="#contact">Custom Terrariums in Koramangala</a>
+      <a href="#contact">Moss Terrariums in Indiranagar</a>
+      <a href="#contact">Aquascaping in HSR Layout</a>
+      <a href="#contact">Aquarium Setup in Whitefield</a>
+      <a href="#contact">Terrarium Gifts in Jayanagar</a>
+      <a href="#contact">Planted Aquariums in JP Nagar</a>
+      <a href="#contact">Office Terrariums in Hebbal</a>
+      <a href="#contact">Aquarium Design in Sarjapur Road</a>
+      <a href="#contact">Closed Terrariums in Electronic City</a>
+      <a href="#contact">Nano Aquascapes in Yelahanka</a>
+    </div>
+    <div class="fcol">
+      <div class="fcol-h">Terrarium &amp; Aquarium Services</div>
+      <a href="#services">Custom Terrarium Design</a>
+      <a href="#portfolio">Moss &amp; Fittonia Terrariums</a>
+      <a href="#services">Office &amp; Desk Terrariums</a>
+      <a href="#contact">Terrarium Gifts for Corporates</a>
+      <a href="#services">Aquarium Design &amp; Setup</a>
+      <a href="#services">Planted Aquascapes</a>
+      <a href="#portfolio">Nano Aquariums</a>
+      <a href="#process">Care &amp; Support</a>
+    </div>
+    <div class="fcol">
+      <div class="fcol-h">Explore GardenPro</div>
+      <a href="index.html">Home</a>
+      <a href="projects.html">Garden Design &amp; Setup</a>
+      <a href="landscape.html">Landscaping</a>
+      <a href="maintenance.html">Garden Maintenance</a>
+      <a href="#portfolio">Our Work</a>
+      <a href="#contact">Contact / Book a Visit</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span class="js-year">2026</span> GardenPro Solutions · <a href="index.html">gardenpro.in</a> · <a href="tel:+917625040860">+91 76250 40860</a> · <a href="mailto:gardenproblr@gmail.com">gardenproblr@gmail.com</a></p>
+  </div>
 </footer>
 
 <!-- WHATSAPP FLOATING BUTTON -->
@@ -565,64 +724,73 @@
   <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
   </svg>
+  <span class="wa-float__label">Chat on WhatsApp</span>
 </a>
 
 <script>
-  // Portfolio data - will use WhatsApp images
+  // Our Work. Captions describe what each photograph actually shows. The
+  // terrarium photos are GardenPro pieces supplied on 4 Dec 2026; the slider's
+  // other terrarium photos are not used here, as this section shows real work only.
+  // Images: assets/img/terrarium (WebP + JPEG fallback).
   const portfolioProjects = [
     {
-      img: 'Garden Set up/WhatsApp Image 2026-06-28 at 3.28.33 PM (1).jpeg',
+      img: 'assets/img/terrarium/square-glass-terrarium-pebbles',
       label: 'Terrarium',
-      title: 'Moss Garden Terrarium',
-      desc: 'Self-sustaining closed terrarium with moss and tropical plants'
+      title: 'Driftwood & Pebble Terrarium',
+      alt: 'Square glass terrarium with driftwood, fittonia, moss, pebbles and layered soil',
+      desc: 'A tall square-glass terrarium with upright driftwood, a variegated foliage plant and white-veined fittonia, set over moss and river pebbles on layered soil and a white drainage base.'
     },
     {
-      img: 'Garden Set up/WhatsApp Image 2026-06-28 at 3.28.33 PM.jpeg',
-      label: 'Aquarium',
-      title: 'Freshwater Community Tank',
-      desc: 'Living aquarium with planted sections and colorful community fish'
-    },
-    {
-      img: 'Garden Set up/WhatsApp Image 2026-06-28 at 3.28.34 PM (1).jpeg',
-      label: 'Aquascaping',
-      title: 'Natural Jungle Scape',
-      desc: 'Dense planted aquascape inspired by nature with driftwood and stones'
-    },
-    {
-      img: 'Garden Set up/WhatsApp Image 2026-06-28 at 3.28.34 PM (2).jpeg',
+      img: 'assets/img/terrarium/pink-fittonia-jar-terrarium',
       label: 'Terrarium',
-      title: 'Desert Terrarium',
-      desc: 'Minimalist succulent and cactus terrarium for modern spaces'
+      title: 'Pink Fittonia Jar Terrariums',
+      alt: 'Two glass jar terrariums planted with pink fittonia and moss',
+      desc: 'A pair of open glass-jar terrariums planted with pink fittonia over a bed of moss, layered on rich soil and a white drainage base.'
     },
     {
-      img: 'Garden Set up/WhatsApp Image 2026-06-28 at 3.28.34 PM (3).jpeg',
-      label: 'Aquarium',
-      title: 'Marine Display Tank',
-      desc: 'Saltwater aquarium with live rock and marine species'
+      img: 'assets/img/terrarium/handmade-glass-jar-terrariums',
+      label: 'Terrariums',
+      title: 'Handmade Terrarium Collection',
+      alt: 'Collection of handmade glass jar terrariums with moss, fittonia and driftwood',
+      desc: 'A set of jar and square-glass terrariums in different shapes and sizes, planted with moss, pink fittonia, small ferns and driftwood.'
     },
     {
-      img: 'Garden Set up/WhatsApp Image 2026-06-28 at 3.28.34 PM.jpeg',
-      label: 'Aquascaping',
-      title: 'Iwagumi Stone Layout',
-      desc: 'Minimalist Japanese-style aquascape with carefully placed stones'
+      img: 'assets/img/terrarium/stone-driftwood-aquascape',
+      label: 'Aquascape',
+      title: 'Stone & Driftwood Display Tank',
+      alt: 'Stone and driftwood display aquascape on a matching cabinet',
+      desc: 'A large display aquascape on a matching cabinet: layered stone and driftwood hardscape, planted with ferns and red-leaf plants over a warm sand bed.'
+    },
+    {
+      img: 'assets/img/terrarium/carpeted-nano-aquascape',
+      label: 'Nano Aquascape',
+      title: 'Carpeted Nano Cube',
+      alt: 'Carpeted nano aquascape cube tank on a living-room console',
+      desc: 'A compact cube tank for a living-room console, with a dense carpet of foreground plants, taller stems behind, and a clip-on LED light.'
+    },
+    {
+      img: 'assets/img/terrarium/driftwood-arch-aquascape',
+      label: 'Aquascape',
+      title: 'Driftwood Arch Aquascape',
+      alt: 'Moss-topped driftwood arch aquascape with neon tetras',
+      desc: 'A moss-topped driftwood arch spanning the tank, with a school of neon tetras swimming beneath it and low planting along a gravel bed.'
     }
   ];
 
-  // Inject portfolio cards
+  // Inject portfolio cards (same markup as the Garden setup page)
   const portfolioGrid = document.getElementById('portfolioGrid');
-  portfolioProjects.forEach(project => {
-    const card = document.createElement('div');
-    card.className = 'portfolio-card';
-    card.innerHTML = `
-      <img src="${project.img}" alt="${project.title}" class="portfolio-img" loading="lazy" />
-      <div class="portfolio-info">
-        <div class="portfolio-label">${project.label}</div>
-        <div class="portfolio-title">${project.title}</div>
-        <div class="portfolio-desc">${project.desc}</div>
+  portfolioGrid.innerHTML = portfolioProjects.map(project => `
+    <article class="project-card">
+      <div class="card-image-wrap">
+        <span class="type-badge">${project.label}</span>
+        <picture><source srcset="${project.img}.webp" type="image/webp" /><img src="${project.img}.jpg" alt="${project.alt}" loading="lazy" decoding="async" /></picture>
       </div>
-    `;
-    portfolioGrid.appendChild(card);
-  });
+      <div class="card-body">
+        <div class="card-title">${project.title}</div>
+        <p class="card-desc">${project.desc}</p>
+        <a href="#contact" class="card-cta">Get a similar piece →</a>
+      </div>
+    </article>`).join('');
 
   // Form submission → WhatsApp handoff + Google Ads conversion
   document.getElementById('contact-form').addEventListener('submit', (e) => {
@@ -673,6 +841,8 @@
     });
   });
 </script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/hero-reel.js" defer></script>
 </body>
 </html>
 

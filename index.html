@@ -10,7 +10,6 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-DP80MZDK1B');
   </script>
   <script defer src="analytics.js"></script>
@@ -149,7 +148,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -336,20 +335,6 @@
       display: inline-block;
     }
     .btn-ghost:hover { border-color: var(--green-light); background: rgba(var(--light-rgb),0.08); }
-    .hero-scroll {
-      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
-      color: rgba(var(--pale-rgb),0.4);
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-      animation: bounce 2s ease-in-out infinite;
-    }
-    .hero-scroll::after {
-      content: '';
-      width: 1px; height: 40px;
-      background: linear-gradient(to bottom, rgba(var(--pale-rgb),0.4), transparent);
-    }
 
     /* ── ABOUT STRIP ── */
     .about-strip {
@@ -533,9 +518,7 @@
     /* ── SEO CONTENT ── */
     #about {
       background: var(--white);
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 6rem 5vw;
+      padding: 6rem 5vw; /* side padding: standard container, see assets/css/layout.css */
     }
     #about .section-heading { text-align: center; }
     #about .section-label { text-align: center; }
@@ -880,7 +863,6 @@
       .hero-actions { flex-direction: column; gap: 0.75rem; }
       .hero-actions a { text-align: center; }
       .hero-leaves { display: none; }
-      .hero-scroll { display: none; }
       .about-strip { grid-template-columns: 1fr 1fr; padding: 2rem 5vw; gap: 1.5rem; }
       .strip-item h3 { font-size: 1.5rem; }
       section { padding: 3.5rem 5vw; }
@@ -926,31 +908,149 @@
     .nav-links.open { display: flex; }
   }
   </style>
+  <link rel="stylesheet" href="assets/css/hero-reel.css" />
+  <style>
+  /* Home: photo slider to the right of the heading (shared slider styles in
+     assets/css/hero-reel.css); stacked under it on smaller screens. */
+  .hero-content { flex: 0 1 560px; min-width: 0; }
+  .hero .hero-reel { flex: 1 1 0; --reel-h: clamp(360px, 48vh, 520px); }
+  @media (max-width: 1180px) {
+    .hero { flex-direction: column; align-items: stretch; }
+    .hero-content { flex: none; }
+    /* Same three-photo layout, sized to the screen width */
+    .hero .hero-reel { flex: none; --w: min(50vw, 300px); --step: .5;
+      --reel-h: calc(min(50vw, 300px) * 4 / 3 + var(--strip) + 24px); }
+  }
+  </style>
+  <style>
+  /* Home stats: four USPs along the bottom of the hero, on its dark green,
+     in the site's own hero style (Playfair figures in gold, pale labels,
+     faint dividers). */
+  /* Hero as a column: heading + carousel row, then the USPs. Spare height
+     on tall screens goes above the heading row, so the USPs stay close to
+     the bottom. */
+  .hero { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0; min-height: min(100vh, 800px);
+    padding-bottom: clamp(1.75rem, 4vh, 2.75rem) !important; }
+  .hero::before { content: ""; flex: 1 0 0; }
+  .hero-main { position: relative; z-index: 2; display: flex; align-items: center; gap: clamp(2rem, 4vw, 4rem);
+    padding: clamp(1.5rem, 4vh, 3rem) 0 clamp(1.5rem, 3.5vh, 2.5rem); }
+  .hero-main .hero-reel { align-self: center; }
+  .hero-stats { position: relative; z-index: 2; flex: none; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .hero-stats .strip-item { padding: 0 2rem; border-left: 1px solid rgba(var(--pale-rgb), .15); }
+  .hero-stats .strip-item:first-child { padding-left: 0; border-left: 0; }
+  .hero-stats .strip-num { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.6rem, 2.3vw, 2.1rem);
+    line-height: 1.05; color: var(--gold); margin: 0; white-space: nowrap; text-transform: none; letter-spacing: -0.03em; }
+  .hero-stats .strip-star { font-size: .5em; vertical-align: super; margin-left: .05em; }
+  .hero-stats .strip-label { font-size: .95rem; color: rgba(var(--pale-rgb), .8); margin: .5rem 0 0; font-weight: 300; line-height: 1.5; text-transform: none; letter-spacing: 0; }
+  .hero-stats .strip-note { grid-column: 1 / -1; margin: 1.25rem 0 0; font-size: .78rem; color: rgba(var(--pale-rgb), .6); text-transform: none; letter-spacing: 0; }
+  /* Shorter desktop screens (laptops): tighter gaps so the stats still
+     sit inside the first screen */
+  /* Desktop: equal breathing space above the heading (below the 64px
+     header bar) and below the USPs. Spare height is shared equally by the
+     two spacers, and the fixed padding matches top and bottom. */
+  @media (min-width: 1181px) {
+    .hero { --hero-pad: clamp(1.5rem, 4vh, 3rem); padding-top: 64px; padding-bottom: var(--hero-pad) !important; }
+    .hero::after { content: ""; flex: 1 0 0; }
+    .hero-main { padding-top: var(--hero-pad); }
+  }
+  @media (min-width: 1181px) and (max-height: 860px) {
+    .hero { --hero-pad: 1.5rem; }
+    .hero-main { padding-bottom: 1.25rem; }
+  }
+  @media (max-width: 1180px) {
+    .hero::before { display: none; }
+    .hero-main { flex-direction: column; align-items: stretch; gap: 2rem; padding: 1.75rem 0 2rem; }
+    .hero-main .hero-reel { align-self: stretch; }
+    .hero { padding-bottom: 2.75rem !important; min-height: auto; }
+  }
+  @media (max-width: 860px) {
+    .hero-stats { grid-template-columns: 1fr 1fr; row-gap: 1.75rem; }
+    .hero-stats .strip-item:nth-child(3) { padding-left: 0; border-left: 0; }
+    .hero-stats .strip-item { padding: 0 1.25rem; }
+    .hero-stats .strip-num { font-size: 1.45rem; }
+    .hero-stats .strip-label { font-size: .88rem; }
+  }
+  </style>
+  <link rel="stylesheet" href="assets/css/header.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
 </head>
 
 <body>
 
 <!-- NAV -->
 <nav aria-label="Main navigation">
-  <a class="nav-logo" href="/" aria-label="GardenPro Solutions Home"><img class="nav-logo-img" src="GardenPro_Rebranded_Logo.png" alt="GardenPro" /></a>
+  <a class="nav-logo" href="index.html" aria-label="GardenPro Solutions Home"><img class="nav-logo-img" src="GardenPro_Rebranded_Logo.png" alt="GardenPro" /></a>
   <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false" onclick="toggleNav()">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="navLinks" role="list">
-    <li><a href="/projects.html">Garden Design &amp; Setup</a></li>
-    <li><a href="/maintenance.html">Garden Maintenance</a></li>
-    <li><a href="/terrarium.html">Terrarium &amp; Aquascaping</a></li>
-    <li><a href="/#why">Why Us</a></li>
+    <li class="has-drop">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <button type="button" class="drop-toggle" aria-expanded="false" aria-controls="drop-index" aria-label="Home sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="nav-drop" id="drop-index" role="list">
+        <li><a href="index.html#services">Our services</a></li>
+        <li><a href="index.html#why">Why GardenPro</a></li>
+        <li><a href="index.html#about">About us</a></li>
+        <li><a href="index.html#faq">FAQs</a></li>
+        <li class="drop-contact"><a href="index.html#contact">Get in touch</a></li>
+      </ul>
+    </li>
+    <li class="has-drop">
+      <a href="projects.html">Garden setup</a>
+      <button type="button" class="drop-toggle" aria-expanded="false" aria-controls="drop-projects" aria-label="Garden setup sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="nav-drop" id="drop-projects" role="list">
+        <li><a href="projects.html#process">How it works</a></li>
+        <li><a href="projects.html#garden-types">What we set up</a></li>
+        <li><a href="projects.html#portfolio">Our work</a></li>
+        <li><a href="projects.html#faq">FAQs</a></li>
+        <li class="drop-contact"><a href="projects.html#contact">Get in touch</a></li>
+      </ul>
+    </li>
+    <li class="has-drop">
+      <a href="landscape.html">Landscaping</a>
+      <button type="button" class="drop-toggle" aria-expanded="false" aria-controls="drop-landscape" aria-label="Landscaping sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="nav-drop" id="drop-landscape" role="list">
+        <li><a href="landscape.html#process">How it works</a></li>
+        <li><a href="landscape.html#garden-types">What we set up</a></li>
+        <li><a href="landscape.html#portfolio">Our work</a></li>
+        <li><a href="landscape.html#faq">FAQs</a></li>
+        <li class="drop-contact"><a href="landscape.html#contact">Get in touch</a></li>
+      </ul>
+    </li>
+    <li class="has-drop">
+      <a href="maintenance.html">Garden maintenance</a>
+      <button type="button" class="drop-toggle" aria-expanded="false" aria-controls="drop-maintenance" aria-label="Garden maintenance sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="nav-drop" id="drop-maintenance" role="list">
+        <li><a href="maintenance.html#pricing">Plans &amp; pricing</a></li>
+        <li><a href="maintenance.html#why">Why it matters</a></li>
+        <li><a href="maintenance.html#steps">What we do</a></li>
+        <li><a href="maintenance.html#types">What we maintain</a></li>
+        <li><a href="maintenance.html#report">Transparency first</a></li>
+        <li><a href="maintenance.html#faq">FAQs</a></li>
+        <li class="drop-contact"><a href="maintenance.html#contact">Get started</a></li>
+      </ul>
+    </li>
+    <li class="has-drop">
+      <a href="terrarium.html">Terrarium</a>
+      <button type="button" class="drop-toggle" aria-expanded="false" aria-controls="drop-terrarium" aria-label="Terrarium sections"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="nav-drop" id="drop-terrarium" role="list">
+        <li><a href="terrarium.html#process">How it works</a></li>
+        <li><a href="terrarium.html#services">What we create</a></li>
+        <li><a href="terrarium.html#portfolio">Our work</a></li>
+        <li><a href="terrarium.html#faq">FAQs</a></li>
+        <li class="drop-contact"><a href="terrarium.html#contact">Get in touch</a></li>
+      </ul>
+    </li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="tel:+917625040860" class="nav-phone">📞 +91 76250 40860</a></li>
-    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+    <li><a href="#contact" class="nav-cta">Get in touch</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <header class="hero" role="banner">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-leaves" aria-hidden="true">🌿</div>
+  <div class="hero-main">
   <div class="hero-content">
     <div class="hero-badge">gardenpro.in · Bengaluru, India</div>
     <h1>Where Nature Meets <em>Design</em></h1>
@@ -960,28 +1060,76 @@
       <a href="#contact" class="btn-ghost">Talk to Us</a>
     </div>
   </div>
-  <div class="hero-scroll" aria-hidden="true">Scroll</div>
+  <!-- Photo slider (assets/css/hero-reel.css + assets/js/hero-reel.js):
+       centre photo in focus, neighbours blurred and dimmed. Images are 3:4
+       WebP crops in assets/img/hero (JPEG fallback), built by
+       .claude/dev/make_hero_images.sh. Only the five visible at start load
+       with the page; the rest load after it. -->
+  <div class="hero-reel" id="heroReel" aria-roledescription="carousel" aria-label="Garden, balcony and landscaping ideas">
+    <ul class="hero-reel__track" role="list">
+      <li class="hero-reel__slide" aria-roledescription="slide" aria-label="1 of 10: Balcony living wall">
+        <picture><source srcset="assets/img/hero/balcony-living-wall.webp" type="image/webp" /><img src="assets/img/hero/balcony-living-wall.jpg" alt="Balcony living wall with a lit circular panel, timber slats and artificial-turf floor" width="680" height="907" loading="eager" decoding="async" fetchpriority="high" /></picture>
+        <span class="hero-reel__cap">Balcony living wall</span>
+      </li>
+      <li class="hero-reel__slide" aria-roledescription="slide" aria-label="2 of 10: Balcony vertical planters">
+        <picture><source srcset="assets/img/hero/balcony-planter-wall.webp" type="image/webp" /><img src="assets/img/hero/balcony-planter-wall.jpg" alt="Backlit balcony wall of white vertical planters beside potted palms" width="680" height="907" loading="lazy" decoding="async" /></picture>
+        <span class="hero-reel__cap">Balcony vertical planters</span>
+      </li>
+      <li class="hero-reel__slide" aria-roledescription="slide" aria-label="3 of 10: Vertical garden">
+        <picture><source srcset="assets/img/hero/pocket-vertical-garden.webp" type="image/webp" /><img src="assets/img/hero/pocket-vertical-garden.jpg" alt="Pocket-planter vertical garden of pothos, ferns and anthuriums on a balcony wall" width="680" height="907" loading="lazy" decoding="async" /></picture>
+        <span class="hero-reel__cap">Vertical garden</span>
+      </li>
+      <li class="hero-reel__slide" aria-roledescription="slide" aria-label="4 of 10: Terrace planting">
+        <picture><source data-srcset="assets/img/hero/sunlit-terrace-plants.webp" type="image/webp" /><img data-src="assets/img/hero/sunlit-terrace-plants.jpg" alt="Sunlit terrace with dense foliage plants in terracotta pots" width="680" height="907" decoding="async" /></picture>
+        <span class="hero-reel__cap">Terrace planting</span>
+      </li>
+      <li class="hero-reel__slide" aria-roledescription="slide" aria-label="5 of 10: Boundary landscaping">
+        <picture><source data-srcset="assets/img/hero/boundary-landscaping.webp" type="image/webp" /><img data-src="assets/img/hero/boundary-landscaping.jpg" alt="Boundary landscaping of heliconia and lawn along a stone wall and paved walkway" width="680" height="907" decoding="async" /></picture>
+        <span class="hero-reel__cap">Boundary landscaping</span>
+      </li>
+      <li class="hero-reel__slide" aria-roledescription="slide" aria-label="6 of 10: Balcony garden">
+        <picture><source data-srcset="assets/img/hero/balcony-planter-boxes.webp" type="image/webp" /><img data-src="assets/img/hero/balcony-planter-boxes.jpg" alt="Balcony with planter boxes of flowering plants under a tree canopy" width="680" height="907" decoding="async" /></picture>
+        <span class="hero-reel__cap">Balcony garden</span>
+      </li>
+      <li class="hero-reel__slide" aria-roledescription="slide" aria-label="7 of 10: Courtyard garden">
+        <picture><source data-srcset="assets/img/hero/courtyard-garden.webp" type="image/webp" /><img data-src="assets/img/hero/courtyard-garden.jpg" alt="Tropical courtyard corner with large-leaf plants in grey planters" width="680" height="907" decoding="async" /></picture>
+        <span class="hero-reel__cap">Courtyard garden</span>
+      </li>
+      <li class="hero-reel__slide" aria-roledescription="slide" aria-label="8 of 10: Indoor plants">
+        <picture><source data-srcset="assets/img/hero/indoor-monstera.webp" type="image/webp" /><img data-src="assets/img/hero/indoor-monstera.jpg" alt="Monstera in a glazed planter styling a living room" width="680" height="907" decoding="async" /></picture>
+        <span class="hero-reel__cap">Indoor plants</span>
+      </li>
+      <li class="hero-reel__slide" aria-roledescription="slide" aria-label="9 of 10: Terrace deck garden">
+        <picture><source srcset="assets/img/hero/terrace-deck-garden.webp" type="image/webp" /><img src="assets/img/hero/terrace-deck-garden.jpg" alt="Covered terrace deck lined with palms and flowering shrubs in planters" width="680" height="907" loading="lazy" decoding="async" /></picture>
+        <span class="hero-reel__cap">Terrace deck garden</span>
+      </li>
+      <li class="hero-reel__slide" aria-roledescription="slide" aria-label="10 of 10: Rooftop garden">
+        <picture><source srcset="assets/img/hero/rooftop-deck-garden.webp" type="image/webp" /><img src="assets/img/hero/rooftop-deck-garden.jpg" alt="Rooftop deck garden with planters and outdoor dining overlooking the city" width="680" height="907" loading="lazy" decoding="async" /></picture>
+        <span class="hero-reel__cap">Rooftop garden</span>
+      </li>
+    </ul>
+  </div>
+  </div>
+  <div class="hero-stats" aria-label="GardenPro at a glance" role="group">
+    <div class="strip-item">
+      <p class="strip-num">7+</p>
+      <p class="strip-label">Specialised services</p>
+    </div>
+    <div class="strip-item">
+      <p class="strip-num">10+</p>
+      <p class="strip-label">Years of horticultural expertise</p>
+    </div>
+    <div class="strip-item">
+      <p class="strip-num">15-day</p>
+      <p class="strip-label">Plant replacement guarantee</p>
+    </div>
+    <div class="strip-item">
+      <p class="strip-num">Pan-India</p>
+      <p class="strip-label">Project delivery</p>
+    </div>
+  </div>
 </header>
 
-<!-- STAT STRIP -->
-<div class="about-strip" role="complementary" aria-label="GardenPro at a glance">
-  <div class="strip-item reveal">
-    <h3>7+</h3>
-    <p>Specialised Services</p>
-  </div>
-  <div class="strip-item reveal">
-    <h3>🌿</h3>
-    <p>Nature-First Philosophy</p>
-  </div>
-  <div class="strip-item reveal">
-    <h3>India</h3>
-    <p>Pan-India Reach</p>
-  </div>
-  <div class="strip-item reveal">
-    <h3>Soon™</h3>
-    <p>Temple Tree Co-Work</p>
-  </div>
-</div>
 
 <!-- SERVICES -->
 <section id="services" aria-labelledby="services-heading">
@@ -996,24 +1144,25 @@
       <span class="service-icon" aria-hidden="true">🌸</span>
       <h3>Garden Design & Set Up</h3>
       <p>Complete garden creation - concept, plant curation, soil preparation, irrigation setup, and installation. We design and build gardens that thrive season after season for homes, villas, and businesses.</p>
-      <a href="/projects.html" class="service-btn">Click Here</a>
+      <a href="projects.html" class="service-btn">Click Here</a>
     </article>
   <article class="service-card reveal" role="listitem">
       <span class="service-icon" aria-hidden="true">✂️</span>
       <h3>Garden Maintenance</h3>
       <p>Your garden deserves consistent care. Our maintenance programs include pruning, fertilising, pest management, seasonal replanting, and everything in between - on your schedule.</p>
-      <a href="/maintenance.html" class="service-btn">Click Here</a>
+      <a href="maintenance.html" class="service-btn">Click Here</a>
     </article>
   <article class="service-card reveal" role="listitem">
       <span class="service-icon" aria-hidden="true">🏞️</span>
       <h3>Landscape Design</h3>
       <p>We design outdoor environments that harmonise with architecture and nature. From residential plots to corporate campuses - thoughtful, sustainable landscape architecture tailored to your vision.</p>
+      <a href="landscape.html" class="service-btn">Click Here</a>
     </article>
   <article class="service-card reveal" role="listitem">
       <span class="service-icon" aria-hidden="true">🫙</span>
       <h3>Terrarium</h3>
       <p>Handcrafted terrariums - open and closed - designed as self-sustaining living art for your home, workspace, or as a thoughtful gift. Each piece is a miniature world of its own.</p>
-      <a href="/terrarium.html" class="service-btn">Click Here</a>
+      <a href="terrarium.html" class="service-btn">Click Here</a>
     </article>
   <article class="service-card reveal" role="listitem">
       <span class="service-icon" aria-hidden="true">🥭</span>
@@ -1034,7 +1183,7 @@
   <div class="reveal">
     <div class="section-label">Why GardenPro</div>
     <h2 class="section-heading" id="why-heading">Why Choose GardenPro?</h2>
-    <p class="section-sub">With over 15 years of horticultural expertise and a passion for sustainable green spaces, we deliver projects that endure.</p>
+    <p class="section-sub">With over 10 years of horticultural expertise and a passion for sustainable green spaces, we deliver projects that endure.</p>
   </div>
 
   <div class="why-grid">
@@ -1227,36 +1376,37 @@
     </div>
     <div class="fcol">
       <div class="fcol-h">Setup, Design &amp; Landscaping</div>
-      <a href="/projects.html">Balcony Garden Setup</a>
-      <a href="/projects.html">Terrace Garden Setup</a>
-      <a href="/projects.html">Villa Garden Setup</a>
-      <a href="/projects.html">Office Garden Setup</a>
-      <a href="/projects.html">Vertical Garden Design</a>
-      <a href="/projects.html">Garden Landscaping</a>
-      <a href="/projects.html">Landscape Design</a>
-      <a href="/projects.html">Garden Makeover &amp; Revamp</a>
+      <a href="projects.html">Balcony Garden Setup</a>
+      <a href="projects.html">Terrace Garden Setup</a>
+      <a href="projects.html">Villa Garden Setup</a>
+      <a href="projects.html">Office Garden Setup</a>
+      <a href="projects.html">Vertical Garden Design</a>
+      <a href="projects.html">Garden Landscaping</a>
+      <a href="projects.html">Landscape Design</a>
+      <a href="projects.html">Garden Makeover &amp; Revamp</a>
     </div>
     <div class="fcol">
       <div class="fcol-h">Maintenance &amp; Gardener Care</div>
-      <a href="/maintenance.html">Monthly Garden Care Plans</a>
-      <a href="/maintenance.html">Garden Maintenance AMC</a>
-      <a href="/maintenance.html">Gardener Service Near You</a>
-      <a href="/maintenance.html">Balcony Garden Maintenance</a>
-      <a href="/maintenance.html">Terrace Garden Upkeep</a>
-      <a href="/maintenance.html">Pest Control &amp; Soil Care</a>
+      <a href="maintenance.html">Monthly Garden Care Plans</a>
+      <a href="maintenance.html">Garden Maintenance AMC</a>
+      <a href="maintenance.html">Gardener Service Near You</a>
+      <a href="maintenance.html">Balcony Garden Maintenance</a>
+      <a href="maintenance.html">Terrace Garden Upkeep</a>
+      <a href="maintenance.html">Pest Control &amp; Soil Care</a>
     </div>
     <div class="fcol">
       <div class="fcol-h">Explore GardenPro</div>
-      <a href="/">Home</a>
+      <a href="index.html">Home</a>
       <a href="#services">Services</a>
-      <a href="/projects.html">Garden Design &amp; Setup</a>
-      <a href="/maintenance.html">Garden Maintenance</a>
-      <a href="/terrarium.html">Terrarium &amp; Aquascaping</a>
+      <a href="projects.html">Garden Design &amp; Setup</a>
+      <a href="landscape.html">Landscaping</a>
+      <a href="maintenance.html">Garden Maintenance</a>
+      <a href="terrarium.html">Terrarium &amp; Aquascaping</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>&copy; 2026 GardenPro Solutions. All rights reserved.</p>
+    <p>&copy; <span class="js-year">2026</span> GardenPro Solutions. All rights reserved.</p>
   </div>
 </footer>
 
@@ -1265,6 +1415,7 @@
   <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
   </svg>
+  <span class="wa-float__label">Chat on WhatsApp</span>
 </a>
 
 <!-- Scroll reveal script -->
@@ -1361,5 +1512,7 @@
     });
   });
 </script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/hero-reel.js" defer></script>
 </body>
 </html>

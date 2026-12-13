@@ -1,0 +1,118 @@
+/* ==========================================================================
+   GardenPro — shared header
+   Loaded last in <head> on every page, so it overrides each page's inline
+   nav styles. One file, so the header can't drift between pages again.
+
+   - Sentence-case labels (no uppercase transform).
+   - Each service link has a dropdown listing that page's sections.
+     Desktop: opens on hover, on keyboard focus, or by clicking the chevron.
+     Below 1400px (hamburger menu): the chevron expands the list inline.
+   - Active link in Primary green; the old pale-green value was ~1.2:1 on
+     the white header.
+   ========================================================================== */
+
+/* Section jumps land below the fixed 64px header, not underneath it. */
+html { scroll-padding-top: 72px; }
+
+.nav-links { align-items: center; }
+.nav-links > li { position: relative; }
+
+.nav-links a {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.nav-links a.active { color: var(--green-deep); font-weight: 600; }
+/* Current page: underline in the brand action colour, so it reads at a
+   glance and not only as a slightly darker word. */
+.nav-links > li > a.active {
+  text-decoration: underline;
+  text-decoration-color: var(--terracotta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+.nav-cta { letter-spacing: 0.02em !important; }
+
+/* ── Item with a dropdown ───────────────────────────────────────────────── */
+.has-drop { display: flex; align-items: center; gap: 0.15rem; }
+
+.drop-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; padding: 0;
+  background: none; border: 0; border-radius: 3px; cursor: pointer;
+  color: var(--text-mid);
+}
+.drop-toggle:hover { color: var(--green-deep); }
+.drop-toggle:focus-visible { outline: 2px solid var(--green-fresh); outline-offset: 1px; }
+.drop-toggle svg { width: 12px; height: 12px; transition: transform 0.2s ease; }
+.has-drop.open .drop-toggle svg { transform: rotate(180deg); }
+
+.nav-drop {
+  list-style: none; margin: 0;
+  position: absolute; top: calc(100% + 14px); left: -0.85rem; z-index: 110;
+  min-width: 220px; padding: 0.45rem;
+  background: var(--white); border: 1px solid var(--sand); border-radius: 6px;
+  box-shadow: 0 14px 36px rgba(var(--primary-rgb), 0.13);
+  opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+}
+/* Invisible bridge across the gap, so the menu doesn't close while the
+   pointer travels from the link down to it. */
+.nav-drop::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+
+.nav-drop a {
+  display: block; padding: 0.55rem 0.8rem; border-radius: 4px;
+  font-size: 0.88rem; font-weight: 500; color: var(--text-mid);
+}
+.nav-drop a:hover, .nav-drop a:focus-visible { background: var(--cream); color: var(--green-deep); outline: none; }
+
+.has-drop.open .nav-drop { opacity: 1; visibility: visible; transform: none; }
+
+@media (min-width: 1401px) {
+  .has-drop:hover .nav-drop,
+  .has-drop:focus-within .nav-drop { opacity: 1; visibility: visible; transform: none; }
+  .has-drop:hover .drop-toggle svg { transform: rotate(180deg); }
+  /* Escape dismisses a menu even while hovered/focused, until the pointer
+     or focus leaves the item. */
+  .has-drop.dismissed .nav-drop { opacity: 0; visibility: hidden; transform: translateY(6px); }
+  .has-drop.dismissed .drop-toggle svg { transform: none; }
+}
+
+/* ── Hamburger menu (tablet and below) ──────────────────────────────────── */
+@media (max-width: 1400px) {
+  .nav-hamburger { display: flex !important; }
+  .nav-links {
+    display: none; flex-direction: column; align-items: stretch;
+    position: absolute; top: 64px; left: 0; right: 0; z-index: 99;
+    max-height: calc(100vh - 64px); overflow-y: auto;
+    padding: 0.75rem 5vw 1.5rem; gap: 0.15rem !important;
+    background: var(--white) !important;
+    border-bottom: 1px solid var(--sand) !important;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links > li > a { display: block; padding: 0.6rem 0; }
+  .nav-links > li > a.nav-cta { display: inline-block; margin-top: 0.6rem; padding: 0.6rem 1.2rem; }
+
+  .has-drop { flex-wrap: wrap; justify-content: space-between; }
+  .has-drop > a { flex: 1; }
+  .drop-toggle { width: 40px; height: 40px; }
+  .drop-toggle svg { width: 14px; height: 14px; }
+
+  .nav-drop {
+    display: none; position: static; width: 100%; min-width: 0;
+    margin: 0 0 0.5rem 0.15rem; padding: 0 0 0 0.85rem;
+    background: none; border: 0; border-left: 2px solid var(--sand); border-radius: 0;
+    box-shadow: none; opacity: 1; visibility: visible; transform: none; transition: none;
+  }
+  .nav-drop::before { display: none; }
+  .has-drop.open .nav-drop { display: block; }
+  /* The menu already ends with the "Get in touch" button, so the per-service
+     "Get in touch" / "Get started" items would only repeat it. */
+  .nav-drop .drop-contact { display: none; }
+  .nav-drop a { padding: 0.5rem 0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drop, .drop-toggle svg { transition: none; }
+}

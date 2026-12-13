@@ -1,0 +1,68 @@
+/* GardenPro — Section-1 photo slider, shared by the home page and the
+   Garden setup, Landscaping, Maintenance and Terrarium pages.
+
+   Three photos are on show: the active one in front, one each side tucked
+   partly behind it, smaller, blurred and dimmed. All three always fit inside
+   the slider, so no edge is cut off. Photos beyond those wait, invisible,
+   just behind the side ones and fade in/out there. The front/back swap
+   happens halfway through each move, when the two photos are level, so one
+   never pops over the other.
+
+   Controls (added by assets/js/hero-reel.js): round arrows at the left and
+   right edges, small dots underneath. A page sets the slider's height with
+   --reel-h (and, on phones, the photo width with --w). */
+
+.hero-reel {
+  --reel-h: clamp(380px, 54vh, 500px);
+  --strip: 34px;                                  /* dots row under the photos */
+  --w: min(52%, 340px, calc((var(--reel-h) - var(--strip) - 16px) * .75));
+  --step: .55;
+  position: relative; z-index: 2; min-width: 0; height: var(--reel-h);
+}
+.hero-reel__track { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0 0 var(--strip); }
+.hero-reel__slide { --o: calc(var(--step) * 1.15); --s: .62; --b: 6px; --br: .45; --op: 0; --z: 0;
+  position: absolute; top: 50%; left: 50%; width: var(--w); aspect-ratio: 3 / 4;
+  border-radius: 18px; overflow: hidden; background: rgba(var(--pale-rgb), .08);
+  box-shadow: 0 24px 50px rgba(0,0,0,.32);
+  transform: translate(calc(-50% + var(--o) * 100%), -50%) scale(var(--s));
+  opacity: var(--op); z-index: var(--z);
+  transition: transform .9s cubic-bezier(.45,0,.2,1), opacity .6s ease, z-index 0s linear .45s; }
+.hero-reel__slide picture, .hero-reel__slide img { display: block; width: 100%; height: 100%; }
+.hero-reel__slide img { object-fit: cover; filter: blur(var(--b)) brightness(var(--br)); transition: filter .9s ease; }
+.hero-reel__slide.is-active { --o: 0; --s: 1; --b: 0px; --br: 1; --op: 1; --z: 3; }
+.hero-reel__slide.is-prev  { --o: calc(var(--step) * -1); --s: .8; --b: 3px; --br: .6; --op: 1; --z: 2; }
+.hero-reel__slide.is-next  { --o: var(--step);            --s: .8; --b: 3px; --br: .6; --op: 1; --z: 2; }
+/* waiting photos: invisible, tucked behind the side photos */
+.hero-reel__slide.is-prev2, .hero-reel__slide.is-out-left { --o: calc(var(--step) * -1.15); }
+.hero-reel__slide.is-next2 { --o: calc(var(--step) * 1.15); }
+.hero-reel__cap { position: absolute; left: 14px; bottom: 14px; padding: .4rem .8rem; border-radius: 999px;
+  background: rgba(8, 38, 25, .78); color: #fff; font-size: .8rem; font-weight: 500; letter-spacing: .02em;
+  opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; }
+.hero-reel__slide.is-active .hero-reel__cap { opacity: 1; transform: none; transition-delay: .55s; }
+
+/* Arrows: left and right edges, level with the middle of the photos */
+.hero-reel__arrow { position: absolute; z-index: 4; top: calc((100% - var(--strip)) / 2); transform: translateY(-50%);
+  width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; padding: 0;
+  background: rgba(8, 38, 25, .72); border: 1px solid rgba(var(--pale-rgb), .35); color: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: background .2s, border-color .2s; }
+.hero-reel__arrow--prev { left: 0; }
+.hero-reel__arrow--next { right: 0; }
+.hero-reel__arrow:hover { background: rgba(8, 38, 25, .95); border-color: rgba(var(--pale-rgb), .6); }
+.hero-reel__arrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.hero-reel__arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Dots: one per photo, close together; the current one is a short dark-green
+   bar, the arrows' colour */
+.hero-reel__dots { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: var(--strip);
+  display: flex; justify-content: center; align-items: center; }
+.hero-reel__dot { width: auto; height: 24px; padding: 0 4px; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center; border-radius: 6px; }
+.hero-reel__dot::before { content: ""; width: 6px; height: 6px; border-radius: 999px;
+  background: rgba(var(--pale-rgb), .38); transition: width .35s ease, background .35s ease; }
+.hero-reel__dot:hover::before { background: rgba(var(--pale-rgb), .7); }
+.hero-reel__dot[aria-current="true"]::before { width: 18px; background: #082619; }
+.hero-reel__dot:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reel__slide, .hero-reel__slide img, .hero-reel__cap, .hero-reel__dot::before { transition: none; }
+}
